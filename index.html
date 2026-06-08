@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A practical English proficiency trainer for Filipino learners focused on speaking, grammar, writing, vocabulary, and workplace communication." />
+  <title>English Proficiency Trainer for Filipino Learners</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span>EP</span> English Proficiency</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu">Menu</button>
+      <div class="nav-menu" id="navMenu">
+        <a href="#foundations">Foundations</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#speakingLab">Speaking</a>
+        <a href="#writingCoach">Writing</a>
+        <a href="#grammar">Grammar</a>
+        <a href="#practice">Practice</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <section class="hero-copy">
+        <p class="eyebrow">For Tagalog and Bisaya speakers</p>
+        <h1>Build practical English proficiency for speaking, grammar, and writing.</h1>
+        <p class="lead">A complete interactive masterclass based on your 150-page book concept, upgraded into a proficiency trainer: vocabulary, pronunciation, grammar accuracy, speaking fluency, writing clarity, workplace scripts, worksheets, self-assessment, and a 60-day action plan.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#roadmap">Find my level</a>
+          <a class="button ghost" href="#speakingLab">Start speaking drill</a>
+        </div>
+      </section>
+      <aside class="hero-card" aria-label="Daily routine summary">
+        <h2>Daily 25-minute proficiency routine</h2>
+        <ol>
+          <li><strong>8 min</strong> vocabulary chunks</li>
+          <li><strong>7 min</strong> speaking or shadowing</li>
+          <li><strong>5 min</strong> grammar accuracy</li>
+          <li><strong>5 min</strong> writing clarity</li>
+        </ol>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Your progress</span><span id="progressText">0%</span></div>
+          <div class="progress-bar"><span id="progressFill"></span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section intro" id="foundations">
+      <div class="section-head">
+        <p class="eyebrow">Part 1 · Foundations</p>
+        <h2>Clarity over perfection</h2>
+        <p>Good English is not about sounding perfect. It is about being understood, choosing useful chunks, and practicing real situations until they feel automatic.</p>
+      </div>
+      <div class="cards three">
+        <article class="card check-card" data-progress="foundation-1">
+          <h3>Learn chunks, not isolated words</h3>
+          <p>Practice complete phrases like “Let me check that for you” instead of only memorizing “check.”</p>
+          <button class="mark-done" type="button">Mark done</button>
+        </article>
+        <article class="card check-card" data-progress="foundation-2">
+          <h3>Audio transcription method</h3>
+          <p>Listen → write what you hear → compare → read aloud. This trains listening, spelling, rhythm, and pronunciation together.</p>
+          <button class="mark-done" type="button">Mark done</button>
+        </article>
+        <article class="card check-card" data-progress="foundation-3">
+          <h3>Shadowing method</h3>
+          <p>Play a short script and speak with it at the same time. Copy stress, pauses, and emotion before trying to speak alone.</p>
+          <button class="mark-done" type="button">Mark done</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Proficiency roadmap</p>
+          <h2>Train English as four skills, not one vague goal</h2>
+          <p>Use this section to choose your current level, see your next target, and focus on speaking fluency, grammar accuracy, writing clarity, and professional communication.</p>
+        </div>
+        <label class="search-box">Current level
+          <select id="levelSelect" aria-label="Choose your current English level">
+            <option value="A1">A1 · Beginner</option>
+            <option value="A2">A2 · Elementary</option>
+            <option value="B1" selected>B1 · Intermediate</option>
+            <option value="B2">B2 · Upper intermediate</option>
+            <option value="C1">C1 · Advanced</option>
+          </select>
+        </label>
+      </div>
+      <div class="roadmap-layout">
+        <article class="card level-card">
+          <p class="eyebrow">Your next target</p>
+          <h3 id="levelTitle">B1 · Intermediate</h3>
+          <p id="levelDescription">You can handle common work and daily topics, but need more accuracy, speed, and confidence.</p>
+          <ul id="levelTargets" class="clean-list"></ul>
+          <button class="button primary" id="saveLevel" type="button">Save level</button>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Quick self-check</p>
+          <h3>What can you do today?</h3>
+          <div id="selfCheckList" class="checklist"></div>
+          <div class="result-box" id="selfCheckResult">Tick the statements that feel true for you.</div>
+        </article>
+      </div>
+      <div class="cards four skill-strip" id="skillCards"></div>
+    </section>
+
+
+    <section class="section" id="vocabulary">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Core vocabulary</p>
+          <h2>240 practical words with Tagalog, Bisaya, pronunciation, and examples</h2>
+        </div>
+        <label class="search-box">Search vocabulary
+          <input id="vocabSearch" type="search" placeholder="Try: deadline, customer, meeting..." />
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="vocabTable">
+          <thead>
+            <tr><th>English</th><th>Tagalog</th><th>Bisaya</th><th>Pronunciation</th><th>Example sentence</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section accent" id="pronunciation">
+      <div class="section-head">
+        <p class="eyebrow">Pronunciation bootcamp</p>
+        <h2>Train the sounds that cause the most confusion</h2>
+        <p>Use minimal pairs, stress marks, and short workplace sentences. Say each line slowly, then naturally.</p>
+      </div>
+      <div class="cards" id="pronunciationCards"></div>
+    </section>
+
+    <section class="section" id="grammar">
+      <div class="section-head">
+        <p class="eyebrow">Grammar fixes</p>
+        <h2>Before and after corrections</h2>
+        <p>Focus on the errors that can change meaning at work: missing subjects, tense mixing, he/she, countable nouns, and sentence order.</p>
+      </div>
+      <div class="table-wrap small-table">
+        <table id="grammarTable">
+          <thead><tr><th>Problem</th><th>Before</th><th>After</th><th>Pattern</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="quiz-card card" id="grammarTrainer">
+        <div>
+          <p class="eyebrow">Grammar accuracy trainer</p>
+          <h3 id="grammarQuestion">Click new question to practice.</h3>
+          <p id="grammarHint">Choose the clearest and most natural correction.</p>
+        </div>
+        <div id="grammarOptions" class="option-grid"></div>
+        <div class="tool-actions">
+          <button class="button primary" id="newGrammarQuestion" type="button">New grammar question</button>
+          <button class="button ghost" id="showGrammarAnswer" type="button">Show explanation</button>
+        </div>
+        <p class="feedback" id="grammarFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="daily">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Part 2 · Daily and social English</p>
+          <h2>Dialogues for greetings, small talk, phone calls, and problem-solving</h2>
+        </div>
+        <div class="filter-row" role="group" aria-label="Dialogue filters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="greeting" type="button">Greetings</button>
+          <button class="chip" data-filter="phone" type="button">Phone</button>
+          <button class="chip" data-filter="problem" type="button">Problems</button>
+        </div>
+      </div>
+      <div class="cards dialogue-grid" id="dialogueCards"></div>
+    </section>
+
+    <section class="section accent" id="workplace">
+      <div class="section-head">
+        <p class="eyebrow">Part 3 · Professional English</p>
+        <h2>Templates for work, clients, customer service, emails, interviews, and meetings</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Professional English tabs">
+        <button class="tab active" data-tab="updates" type="button">Updates</button>
+        <button class="tab" data-tab="customer" type="button">Customer service</button>
+        <button class="tab" data-tab="emails" type="button">Emails</button>
+        <button class="tab" data-tab="interviews" type="button">Interviews</button>
+        <button class="tab" data-tab="clients" type="button">Clients</button>
+      </div>
+      <div class="tab-panel" id="tabPanel"></div>
+    </section>
+
+    <section class="section" id="speakingLab">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Speaking lab</p>
+          <h2>Practice fluency with prompts, timers, and self-recording notes</h2>
+          <p>Use short, repeatable speaking tasks. Speak first for clarity, then repeat for smoother grammar and pronunciation.</p>
+        </div>
+        <button class="button ghost" id="newSpeakingPrompt" type="button">New speaking prompt</button>
+      </div>
+      <div class="speaking-layout">
+        <article class="card speaking-card">
+          <p class="eyebrow">Today’s speaking task</p>
+          <h3 id="speakingPromptTitle">Work update drill</h3>
+          <p id="speakingPromptText">Give a 60-second update about a task you finished, one problem you found, and your next step.</p>
+          <div class="tool-actions">
+            <button class="button primary" id="speakPrompt" type="button">Read prompt aloud</button>
+            <button class="button ghost" id="startTimer" type="button">Start 60-second timer</button>
+            <button class="button ghost" id="startSpeechRecognition" type="button">Try speech-to-text</button>
+          </div>
+          <div class="timer" id="timerDisplay">01:00</div>
+          <textarea id="spokenTranscript" rows="5" placeholder="Optional: paste or dictate your answer here after speaking."></textarea>
+          <p class="feedback" id="speechFeedback" aria-live="polite"></p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Speaking score log</p>
+          <h3>Rate your attempt</h3>
+          <div class="score-grid">
+            <label>Clarity
+              <select id="clarityScore"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+            </label>
+            <label>Grammar
+              <select id="grammarScore"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+            </label>
+            <label>Confidence
+              <select id="confidenceScore"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+            </label>
+          </div>
+          <textarea id="speakingNote" rows="4" placeholder="What was difficult? What phrase will you repeat tomorrow?"></textarea>
+          <button class="button primary" id="saveSpeakingLog" type="button">Save speaking log</button>
+          <div class="history-list" id="speakingHistory"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section accent" id="writingCoach">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Writing coach</p>
+          <h2>Write clearer messages, emails, and work updates</h2>
+          <p>Paste your writing, choose a template if needed, then use the checklist to improve clarity, grammar, tone, and structure.</p>
+        </div>
+        <label class="search-box">Template
+          <select id="writingTemplate">
+            <option value="blank">Blank practice</option>
+            <option value="emailRequest">Polite email request</option>
+            <option value="workUpdate">Work update</option>
+            <option value="clientClarification">Client clarification</option>
+            <option value="starAnswer">Interview STAR answer</option>
+          </select>
+        </label>
+      </div>
+      <div class="writing-layout">
+        <article class="card writing-card">
+          <div class="tool-actions">
+            <button class="button primary" id="useWritingTemplate" type="button">Use template</button>
+            <button class="button ghost" id="clearWriting" type="button">Clear</button>
+          </div>
+          <textarea id="writingInput" rows="14" placeholder="Write or paste your English here. Example: Hi team, I completed the report and I will send the final version before 5 PM."></textarea>
+          <div class="stat-row" id="writingStats"></div>
+          <button class="button primary" id="saveWriting" type="button">Save writing practice</button>
+        </article>
+        <aside class="card">
+          <p class="eyebrow">Live feedback</p>
+          <h3>Clarity checklist</h3>
+          <div id="writingFeedback" class="feedback-list"></div>
+          <p class="mini-note">This is a helper checklist, not a perfect grammar checker. Use it to revise your own sentence.</p>
+          <div class="history-list" id="writingHistory"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <p class="eyebrow">Part 4 · Confidence and fluency</p>
+        <h2>Practice engine</h2>
+        <p>Generate a speaking prompt, shadowing script, or correction worksheet. Check your answer and save progress in your browser.</p>
+      </div>
+      <div class="practice-grid">
+        <article class="card tool-card">
+          <h3>Think in English prompt</h3>
+          <p id="thinkingPrompt">Click generate to get a narrate-your-actions prompt.</p>
+          <button class="button primary" id="newPrompt" type="button">Generate prompt</button>
+        </article>
+        <article class="card tool-card">
+          <h3>Shadowing script</h3>
+          <p id="shadowScript">Click generate to get a short script for listen-write-read practice.</p>
+          <button class="button primary" id="newScript" type="button">Generate script</button>
+        </article>
+        <article class="card tool-card">
+          <h3>Worksheet checker</h3>
+          <p id="worksheetQuestion">Click new exercise to begin.</p>
+          <input id="worksheetAnswer" type="text" placeholder="Type the corrected sentence" />
+          <div class="tool-actions">
+            <button class="button primary" id="newWorksheet" type="button">New exercise</button>
+            <button class="button ghost" id="checkWorksheet" type="button">Check</button>
+          </div>
+          <p class="feedback" id="worksheetFeedback" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section accent" id="dailyPlan">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Part 5 · Practice system</p>
+          <h2>60-day action plan</h2>
+        </div>
+        <button class="button ghost" id="resetProgress" type="button">Reset progress</button>
+      </div>
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Progress portfolio</p>
+          <h2>Keep proof of your practice</h2>
+          <p>Your saved level, speaking logs, writing logs, and 60-day progress are stored in this browser only.</p>
+        </div>
+        <div class="tool-actions">
+          <button class="button primary" id="exportProgress" type="button">Export progress JSON</button>
+          <button class="button ghost" id="copySummary" type="button">Copy progress summary</button>
+        </div>
+      </div>
+      <div class="cards four" id="portfolioStats"></div>
+      <textarea id="summaryOutput" rows="6" placeholder="Your copied progress summary will appear here." readonly></textarea>
+    </section>
+
+    <section class="section final-note">
+      <h2>Final note</h2>
+      <p>You do not need perfect English to start speaking. You need clear English, useful phrases, and steady practice. Small daily repetitions become confidence.</p>
+      <a class="button primary" href="#top">Back to top</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>English Proficiency Trainer for Filipino Learners · Static GitHub-ready website</p>
+    <p>Built for practical proficiency: speaking fluency, grammar accuracy, writing clarity, and real-world communication.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
